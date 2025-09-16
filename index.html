@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Delete Account –  IGAN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request deletion of your account and personal data for IGAN by CYTTA.">
+  <style>
+    :root{--border:#d0d7de;--bg:#f6f8fa;--cta:#eef6ff;--text:#0f172a;--max:760px}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);line-height:1.6;max-width:var(--max);margin:40px auto;padding:0 16px;background:#fff}
+    h1{font-size:28px;margin:.25rem 0 12px}
+    h2{font-size:20px;margin:28px 0 8px}
+    p,li{font-size:16px}
+    .badge{display:inline-block;padding:.25rem .5rem;border-radius:6px;border:1px solid var(--border);background:var(--bg);font-size:12px}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin:.5rem 0 0}
+    .btn{display:inline-block;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--cta);text-decoration:none}
+    .ghost{background:#fff}
+    code,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    textarea{width:100%;min-height:180px;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}
+    footer{margin-top:40px;font-size:14px;color:#475569}
+    a{word-break:break-word}
+  </style>
+</head>
+<body>
+  <p class="badge">Support • CYTTA</p>
+  <h1>Request Account Deletion</h1>
+  <p>This page applies to <strong>IGAN</strong>, published by <strong>CYTTA</strong> on Google Play.</p>
+
+  <h2>What will be deleted?</h2>
+  <p>When we process your request, we will delete your account and associated data stored by CYTTA, except for limited retention required for legal compliance, fraud prevention, or time-limited backups.</p>
+
+  <h2>How to request deletion</h2>
+  <ol>
+    <li>
+      Send us an email from the address you used to register:
+      <div class="row">
+        <!-- Button A: default mail client -->
+        <a
+          class="btn"
+          id="mailtoBtn"
+          href="#"
+          >Start deletion via email</a>
+
+        <!-- Button B: Gmail web (fallback for browser users) -->
+        <a
+          class="btn ghost"
+          id="gmailBtn"
+          target="_blank"
+          rel="noopener"
+          href="#"
+          >Open in Gmail</a>
+
+        <!-- Button C: copy template to clipboard -->
+        <a class="btn ghost" href="#" id="copyBtn">Copy template</a>
+      </div>
+    </li>
+    <li>Please include the email address you used to register and, if available, your in-app account ID.</li>
+  </ol>
+
+  <h2>Email template</h2>
+  <p>Use the following template if your mail app does not open automatically:</p>
+  <textarea id="tmpl" readonly>
+To: [developer@cytta.com]
+Subject: Delete my account – [APP NAME]
+
+Hello [DEVELOPER NAME] team,
+
+I request the deletion of my account and associated data for the app IGAN.
+
+Registered email: ______________________
+Account ID (if known): __________________
+Country (optional): _____________________
+
+I confirm that I want my account and associated data deleted. I understand that certain data may be retained for a limited period where required by law, fraud prevention, or backups.
+
+Thank you.
+  </textarea>
+
+  <h2>No access to the app?</h2>
+  <p>You do not need to reinstall or open the app. You can initiate the request directly from this page.</p>
+
+  <h2>Contact</h2>
+  <p>Support: <a href="mailto:developer@cytta.com">developer@cytta.com</a></p>
+
+  <footer>
+    <p>© 2025 CYTTA. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // === Replace with your real values ===
+    const SUPPORT = "developer@cytta.com";
+    const APP = "IGAN";
+    const DEV = "CYTTA";
+
+    // Build subject/body safely
+    const subject = encodeURIComponent(`Delete my account – ${APP}`);
+    const body = encodeURIComponent(
+`Hello ${DEV} team,
+
+I request the deletion of my account and associated data for the app ${APP}.
+
+Registered email: ______________________
+Account ID (if known): __________________
+Country (optional): _____________________
+
+I confirm that I want my account and associated data deleted. I understand that certain data may be retained for a limited period where required by law, fraud prevention, or backups.
+
+Thank you.`
+    );
+
+    // Mailto (default client)
+    const mailtoHref = `mailto:${encodeURIComponent(SUPPORT)}?subject=${subject}&body=${body}`;
+    document.getElementById("mailtoBtn").href = mailtoHref;
+
+    // Gmail compose fallback
+    const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT)}&su=${subject}&body=${body}`;
+    document.getElementById("gmailBtn").href = gmailHref;
+
+    // Copy template
+    document.getElementById("copyBtn").addEventListener("click", function(e){
+      e.preventDefault();
+      const t = document.getElementById("tmpl");
+      t.select(); t.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(t.value).then(()=>{ this.textContent="Copied!"; setTimeout(()=>this.textContent="Copy template",1500); });
+    });
+
+    // Keep textarea in sync with placeholders above (optional)
+    (function syncTemplate(){
+      const t = document.getElementById("tmpl");
+      t.value = t.value
+        .replaceAll("[SUPPORT@YOUR-DOMAIN]", SUPPORT)
+        .replaceAll("[APP NAME]", APP)
+        .replaceAll("[DEVELOPER NAME]", DEV);
+    })();
+  </script>
+</body>
+</html>
